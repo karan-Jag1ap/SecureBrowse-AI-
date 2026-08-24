@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>SecureBrowse AI</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .container {
+            margin-top: 100px;
+        }
+
+        h1 {
+            color: #00FFD5;
+            font-size: 48px;
+        }
+
+        h3 {
+            color: #d1d5db;
+            margin-bottom: 40px;
+        }
+
+        input[type="text"] {
+            width: 550px;
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 15px 35px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            background: #00FFD5;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #00c4a5;
+        }
+
+        .result {
+            margin-top: 40px;
+            background: #1e293b;
+            width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .result h2 {
+            color: #00FFD5;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🛡 SecureBrowse AI</h1>
+
+        <h3>Intelligent URL Threat Analysis System</h3>
+
+        <form action="/predict" method="POST">
+
+            <input
+            type="text"
+            name="url"
+            placeholder="Enter Website URL (https://example.com)"
+            value="{{ url if url else '' }}"
+            required>
+
+            <br>
+
+            <button type="submit">
+                Analyze URL
+            </button>
+
+        </form>
+
+       {% if prediction %}
+
+<div class="result">
+
+    <h2 style="color: {{ color }};">{{ prediction }}</h2>
+
+    <p><strong>Scanned URL:</strong></p>
+    <p>{{ url }}</p>
+
+    <hr>
+    <p><strong>📊 Confidence:</strong></p>
+    <h3>{{ confidence }}%</h3>
+    <div class="progress">
+        <div class="progress-bar" style="width: {{ confidence }}%;"></div>
+    </div>
+    <p><strong>🚨 Risk Level:</strong></p>
+    <h3 style="color: {{ risk_color }};">{{ risk }}</h3>
+    <hr>
+    <h3>🌍 Domain Information</h3>
+    <p><strong>Registrar:</strong> {{ domain_info.registrar }}</p>
+    <p><strong>Created:</strong> {{ domain_info.created }}</p>
+    <hr>
+    <h3>🔒 SSL Status</h3>
+    <p>{{ ssl_status }}</p>
+    <hr>
+    <h3>🛡 VirusTotal Threat Intelligence</h3>
+    <p><strong>🟢 Harmless:</strong> {{ vt_result.harmless }}</p>
+    <p><strong>🟡 Suspicious:</strong> {{ vt_result.suspicious }}</p>
+    <p><strong>🔴 Malicious:</strong> {{ vt_result.malicious }}</p>
+</div>
+
+{% endif %}
+
+</body>
+
+</html>
