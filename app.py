@@ -15,7 +15,7 @@ app = Flask(__name__)
 
 # Load trained model
 model = joblib.load("model/phishing_model.pkl")
-VT_API_KEY = os.getenv("e8ff38f14983107db64ead569c2b1474f7da5608450a06f5570f0bc7ced29207")
+VT_API_KEY = os.getenv("VT_API_KEY")
 def get_domain_info(url):
     try:
         domain = urlparse(url).netloc
