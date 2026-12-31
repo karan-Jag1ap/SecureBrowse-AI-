@@ -425,6 +425,12 @@ Computer Engineering Graduate | Cybersecurity Enthusiast
 
 Developed SecureBrowse AI as an academic cybersecurity project, focusing on Machine Learning-based phishing URL detection, Flask development, URL feature extraction, and security API integration.
 
+## 🎥 Project Demo
+
+Watch the SecureBrowse AI project demonstration:
+
+[![SecureBrowse AI Demo](https://img.youtube.com/vi/CNS-bAk-Ws0/0.jpg)](https://youtu.be/CNS-bAk-Ws0)
+
 ## 🎓 Project Information
 
 | Detail | Information |
